@@ -93,7 +93,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-body > :not(.noise):not(.scanlines):not(.site-header):not(.drifting-clouds) {
+body > :not(.noise):not(.scanlines):not(.site-header) {
   position: relative;
   z-index: 1;
 }
@@ -517,184 +517,53 @@ a:hover {
   background: transparent;
 }
 
-.forecast {
-  max-width: 48rem;
-  margin: clamp(1.75rem, 5vw, 2.5rem) auto 0;
+/* Red Cloud cover art at the top, with the title and release date underneath. */
+.hero-image--art {
+  margin-inline: auto;
+  box-shadow: 0 0 0 1px rgba(234, 196, 115, 0.2), 0 0 40px rgba(228, 107, 106, 0.22);
 }
 
-.forecast__body {
+.release-info {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 0.4rem;
+  margin-top: clamp(1.1rem, 3vw, 1.5rem);
   text-align: center;
-  gap: 0.35rem;
   font-family: var(--font-display);
   text-transform: uppercase;
 }
 
-.forecast__body p {
+.release-info p {
   margin: 0;
 }
 
-.forecast__kicker,
-.forecast__chance {
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.28em;
-  color: var(--neon-teal);
-}
-
-.forecast__chance {
-  font-size: 1rem;
-  letter-spacing: 0.16em;
-  color: var(--paper);
-}
-
-.forecast__chance strong {
-  font-weight: 700;
-}
-
-.forecast__title {
-  font-size: clamp(2.5rem, 8vw, 3.75rem);
+.release-info__title {
+  font-size: clamp(2.25rem, 7vw, 3.25rem);
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: 0.05em;
-  color: #fff;
-  text-shadow: var(--neon-glow-pink-intense);
+  color: var(--neon-pink);
 }
 
-.forecast__cta {
-  margin-top: 0.6rem;
-  padding: 0.6rem 1.2rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #fff;
-  background: var(--blood);
-  box-shadow: var(--neon-glow-pink);
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+.release-info__date {
+  font-size: clamp(0.9rem, 2.4vw, 1.1rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--paper);
 }
 
-.forecast__cta:hover,
-.forecast__cta:focus-visible {
-  color: #fff;
-  background: var(--blood-bright);
-  box-shadow: var(--neon-glow-pink-intense);
-}
-
-/* Desktop: lay the banner out in one row — title | date + chance | button. */
+/* Desktop: title and date in one row, split by a teal line. */
 @media (min-width: 769px) and (min-height: 521px) {
-  .forecast__body {
-    display: grid;
-    grid-template-areas:
-      "title kicker cta"
-      "title chance cta";
-    grid-template-columns: auto auto auto;
+  .release-info {
+    flex-direction: row;
     justify-content: center;
-    align-items: center;
-    column-gap: 1.75rem;
-    row-gap: 0.4rem;
-    text-align: left;
+    gap: 1.5rem;
   }
 
-  .forecast__title {
-    grid-area: title;
-    padding-right: 1.75rem;
+  .release-info__title {
+    padding-right: 1.5rem;
     border-right: 2px solid var(--neon-teal);
-    box-shadow: 1px 0 0 0 rgba(113, 209, 192, 0.15);
-  }
-
-  .forecast__kicker {
-    grid-area: kicker;
-    align-self: end;
-  }
-
-  .forecast__chance {
-    grid-area: chance;
-    align-self: start;
-  }
-
-  .forecast__cta {
-    grid-area: cta;
-    margin-top: 0;
-  }
-}
-
-/* Small red clouds drifting across the page. */
-/* Spread down the whole page behind all content, so clouds scroll with the page. */
-.drifting-clouds {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-/* Outer element drifts left to right; inner svg bobs up and down on its own rhythm. */
-.drifting-cloud {
-  position: absolute;
-  left: 0;
-  top: var(--top);
-  width: var(--size);
-  opacity: var(--alpha);
-  filter: blur(var(--blur, 0px));
-  animation: cloud-drift var(--drift) linear infinite;
-  animation-delay: var(--start);
-}
-
-.drifting-cloud svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  fill: rgba(228, 107, 106, 0.18);
-  stroke: var(--neon-pink);
-  stroke-width: 8;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 6px rgba(228, 107, 106, 0.55));
-  transform: scaleX(var(--flip, 1));
-  animation: cloud-bob var(--bob) ease-in-out infinite alternate;
-  animation-delay: var(--bob-start);
-}
-
-/* Bigger clouds feel closer: brighter and a little faster. Small ones are far, faint and soft. */
-.drifting-cloud--1  { --top: 3%;  --size: 5.5rem;  --alpha: 0.22;  --drift: 85s;  --start: -20s;  --bob: 5.5s; --bob-start: -1s; }
-.drifting-cloud--2  { --top: 11%; --size: 2.75rem; --alpha: 0.27; --blur: 1px;   --drift: 140s; --start: -95s;  --bob: 7s;   --bob-start: -3s; --flip: -1; }
-.drifting-cloud--3  { --top: 19%; --size: 4.25rem; --alpha: 0.4; --drift: 105s; --start: -60s;  --bob: 6.2s; --bob-start: -2s; }
-.drifting-cloud--4  { --top: 27%; --size: 2.25rem; --alpha: 0.21; --blur: 1.5px; --drift: 160s; --start: -30s;  --bob: 8s;   --bob-start: -5s; --flip: -1; }
-.drifting-cloud--5  { --top: 35%; --size: 3.5rem;  --alpha: 0.34; --blur: 0.5px; --drift: 120s; --start: -110s; --bob: 6.8s; --bob-start: -4s; }
-.drifting-cloud--6  { --top: 43%; --size: 5rem;    --alpha: 0.43; --drift: 95s;  --start: -45s;  --bob: 5.8s; --bob-start: -2.5s; --flip: -1; }
-.drifting-cloud--7  { --top: 51%; --size: 2.5rem;  --alpha: 0.24;  --blur: 1px;   --drift: 150s; --start: -130s; --bob: 7.5s; --bob-start: -6s; }
-.drifting-cloud--8  { --top: 59%; --size: 4rem;    --alpha: 0.38; --drift: 110s; --start: -75s;  --bob: 6.4s; --bob-start: -3.5s; }
-.drifting-cloud--9  { --top: 67%; --size: 3rem;    --alpha: 0.3;  --blur: 0.5px; --drift: 130s; --start: -15s;  --bob: 7.2s; --bob-start: -1.5s; --flip: -1; }
-.drifting-cloud--11 { --top: 84%; --size: 3.25rem; --alpha: 0.3;  --blur: 0.5px; --drift: 125s; --start: -50s;  --bob: 6.6s; --bob-start: -2s; --flip: -1; }
-.drifting-cloud--12 { --top: 93%; --size: 4.5rem;  --alpha: 0.4;  --drift: 98s;  --start: -105s; --bob: 5.9s; --bob-start: -3s; }
-.drifting-cloud--13 { --top: 97%; --size: 2.75rem; --alpha: 0.27; --blur: 1px;   --drift: 145s; --start: -70s;  --bob: 7.4s; --bob-start: -5s; --flip: -1; }
-.drifting-cloud--10 { --top: 75%; --size: 4.75rem; --alpha: 0.42;  --drift: 100s; --start: -88s;  --bob: 6s;   --bob-start: -4.5s; }
-
-@keyframes cloud-drift {
-  from {
-    transform: translateX(-8rem);
-  }
-  to {
-    transform: translateX(calc(100vw + 2rem));
-  }
-}
-
-@keyframes cloud-bob {
-  0% {
-    translate: 0 -0.7rem;
-    rotate: -1.5deg;
-  }
-  100% {
-    translate: 0 0.7rem;
-    rotate: 1.5deg;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .drifting-clouds {
-    display: none;
   }
 }
 
@@ -703,18 +572,17 @@ a:hover {
   width: fit-content;
   max-width: min(48rem, 100%);
   margin: 0 auto;
-  background: var(--charcoal);
 }
 
-/* Cap the photo's height so it and the Red Cloud banner fit on one screen
-   (header + padding + banner take about 21rem). */
+/* Cap the art's height so it and the title underneath fit on one screen
+   (header + padding + title take about 15rem). */
 .hero-image {
   display: block;
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: max(12rem, calc(100vh - 21rem));
-  max-height: max(12rem, calc(100svh - 21rem));
+  max-height: max(12rem, calc(100vh - 15rem));
+  max-height: max(12rem, calc(100svh - 15rem));
 }
 
 .section {
@@ -969,7 +837,7 @@ a:hover {
 }
 
 .section--music {
-  background: rgba(11, 16, 32, 0.6);
+  background: var(--charcoal);
   max-width: none;
   border-top: var(--section-divider-width) solid var(--section-divider);
   border-bottom: var(--section-divider-width) solid var(--section-divider);
@@ -1176,7 +1044,7 @@ a:hover {
 }
 
 .section--press {
-  background: rgba(11, 16, 32, 0.6);
+  background: var(--charcoal);
   max-width: none;
   border-top: none;
   border-bottom: var(--section-divider-width) solid var(--section-divider);
@@ -1258,7 +1126,7 @@ a:hover {
 
 .lnt-bottom {
   flex-shrink: 0;
-  background: rgba(11, 16, 32, 0.6);
+  background: var(--charcoal);
 }
 
 .lnt-bottom .lnt-banner-mark {
@@ -1447,7 +1315,7 @@ a:hover {
   }
 }
 
-/* Phones turned sideways: put the photo and the Red Cloud banner side by side so both fit. */
+/* Phones turned sideways: put the art and the title side by side so both fit. */
 @media (orientation: landscape) and (max-height: 520px) {
   .hero {
     display: flex;
@@ -1466,20 +1334,19 @@ a:hover {
     max-height: calc(100svh - var(--header-h) - 3rem);
   }
 
-  .forecast {
-    flex: 0 1 auto;
-    margin: 0;
+  .hero-frame {
+    display: flex;
+    align-items: stretch;
+    gap: 1.75rem;
+    width: auto;
+    max-width: none;
   }
 
-  .forecast__title {
-    font-size: clamp(2rem, 6vw, 2.75rem);
+  .hero-frame {
+    align-items: center;
   }
-}
 
-/* Desktop: the one-row banner is shorter, so the photo can use more of the screen. */
-@media (min-width: 769px) and (min-height: 521px) {
-  .hero-image {
-    max-height: max(12rem, calc(100vh - 15.5rem));
-    max-height: max(12rem, calc(100svh - 15.5rem));
+  .release-info {
+    margin-top: 0;
   }
 }

@@ -16,26 +16,10 @@ if (yearEl) {
 
 const releaseStatus = document.getElementById('release-status');
 
-// On release day the forecast flips from "chance of new music" to "out now".
+// On release day the date under "Red Cloud" switches to "Out now".
 if (releaseStatus && Date.now() >= new Date(releaseStatus.dataset.release).getTime()) {
-  const cta = document.getElementById('release-cta');
-  releaseStatus.innerHTML = '<strong>Out now</strong> on all streaming platforms';
-  if (cta) cta.textContent = 'Listen now';
+  releaseStatus.textContent = 'Out now';
 }
-
-// Scatter the drifting clouds: each one starts at a random point along its path
-// and at a slightly random height, so they look different on every visit.
-document.querySelectorAll('.drifting-cloud').forEach((cloud) => {
-  const styles = getComputedStyle(cloud);
-  const drift = parseFloat(styles.getPropertyValue('--drift')) || 100;
-  const bob = parseFloat(styles.getPropertyValue('--bob')) || 6;
-  const top = parseFloat(styles.getPropertyValue('--top')) || 50;
-  const jitteredTop = Math.min(97, Math.max(1, top + (Math.random() - 0.5) * 6));
-
-  cloud.style.setProperty('--start', `${(-Math.random() * drift).toFixed(2)}s`);
-  cloud.style.setProperty('--bob-start', `${(-Math.random() * bob).toFixed(2)}s`);
-  cloud.style.setProperty('--top', `${jitteredTop.toFixed(1)}%`);
-});
 
 const upcomingShowsList = document.getElementById('shows-upcoming-list');
 const pastShowsList = document.getElementById('shows-past-list');

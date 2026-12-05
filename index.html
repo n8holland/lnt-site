@@ -26,33 +26,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto+Condensed:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=153">
+  <link rel="stylesheet" href="css/style.css?v=160">
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
   <div class="scanlines" aria-hidden="true"></div>
-  <svg width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false">
-    <defs>
-      <path id="red-cloud-shape" d="M70.0 230.0 A35 35 0 1 1 78.0 160.9 A58 58 0 0 1 157.1 96.4 A85 85 0 0 1 317.7 80.5 A62 62 0 0 1 395.1 155.3 A38 38 0 1 1 405.0 230.0 Z" />
-    </defs>
-  </svg>
-
-  <div class="drifting-clouds" aria-hidden="true">
-    <span class="drifting-cloud drifting-cloud--1"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
-    <span class="drifting-cloud drifting-cloud--2"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
-    <span class="drifting-cloud drifting-cloud--3"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
-    <span class="drifting-cloud drifting-cloud--4"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
-    <span class="drifting-cloud drifting-cloud--5"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
-    <span class="drifting-cloud drifting-cloud--6"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
-    <span class="drifting-cloud drifting-cloud--7"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
-    <span class="drifting-cloud drifting-cloud--8"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
-    <span class="drifting-cloud drifting-cloud--9"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
-    <span class="drifting-cloud drifting-cloud--10"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
-    <span class="drifting-cloud drifting-cloud--11"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
-    <span class="drifting-cloud drifting-cloud--12"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
-    <span class="drifting-cloud drifting-cloud--13"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
-  </div>
-
   <header class="site-header" id="top">
     <nav class="header-nav" aria-label="Main">
       <button
@@ -84,23 +62,20 @@
     </nav>
   </header>
 
-  <section class="hero" aria-label="Band photo">
+  <section class="hero" aria-label="New release: Red Cloud">
     <div class="hero-frame">
       <img
-        class="hero-image"
-        src="images/goosetown.JPG"
-        alt="Late Nite Takeout at Goosetown"
-        width="991"
-        height="557"
+        class="hero-image hero-image--art"
+        src="images/red-cloud-1200.webp"
+        srcset="images/red-cloud-800.webp 800w, images/red-cloud-1200.webp 1200w"
+        sizes="(max-width: 768px) 92vw, 48rem"
+        alt="Red Cloud cover art: a red cloud among white clouds in an orange sky"
+        width="1200"
+        height="1200"
       >
-    </div>
-    <div class="forecast" role="region" aria-label="New release">
-      <div class="forecast__body">
-        <p class="forecast__kicker">Forecast &middot; <time datetime="2026-12-18">Fri, Dec 18</time></p>
-        <p class="forecast__title">Red Cloud</p>
-        <p class="forecast__chance" id="release-status" data-release="2026-12-18T00:00:00"><strong>100%</strong> chance of new music</p>
-        <!-- TODO: replace href with the real Red Cloud pre-save link -->
-        <a class="forecast__cta" id="release-cta" href="https://open.spotify.com/artist/2RJ5eAv039crYAcxlbVgNH" target="_blank" rel="noopener noreferrer">Pre-save</a>
+      <div class="release-info">
+        <p class="release-info__title">Red Cloud</p>
+        <p class="release-info__date" id="release-status" data-release="2026-12-18T00:00:00"><time datetime="2026-12-18">Fri, Dec 18</time></p>
       </div>
     </div>
   </section>
@@ -266,6 +241,6 @@
     <p class="footer-copy">&copy; <span id="year"></span> Late Nite Takeout</p>
   </footer>
 
-  <script src="js/main.js?v=43"></script>
+  <script src="js/main.js?v=46"></script>
 </body>
 </html>
