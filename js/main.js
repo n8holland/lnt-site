@@ -16,9 +16,9 @@ if (yearEl) {
 
 const releaseStatus = document.getElementById('release-status');
 
-// On release day the date under "Red Cloud" switches to "Out now".
+// On release day the forecast flips from "chance of new music" to "out now".
 if (releaseStatus && Date.now() >= new Date(releaseStatus.dataset.release).getTime()) {
-  releaseStatus.textContent = 'Out now';
+  releaseStatus.innerHTML = '<strong>Out now</strong> on all streaming platforms';
 }
 
 const upcomingShowsList = document.getElementById('shows-upcoming-list');
