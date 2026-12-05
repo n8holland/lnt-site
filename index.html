@@ -26,11 +26,32 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto+Condensed:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=123">
+  <link rel="stylesheet" href="css/style.css?v=153">
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
   <div class="scanlines" aria-hidden="true"></div>
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="red-cloud-shape" d="M70.0 230.0 A35 35 0 1 1 78.0 160.9 A58 58 0 0 1 157.1 96.4 A85 85 0 0 1 317.7 80.5 A62 62 0 0 1 395.1 155.3 A38 38 0 1 1 405.0 230.0 Z" />
+    </defs>
+  </svg>
+
+  <div class="drifting-clouds" aria-hidden="true">
+    <span class="drifting-cloud drifting-cloud--1"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
+    <span class="drifting-cloud drifting-cloud--2"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
+    <span class="drifting-cloud drifting-cloud--3"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
+    <span class="drifting-cloud drifting-cloud--4"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
+    <span class="drifting-cloud drifting-cloud--5"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
+    <span class="drifting-cloud drifting-cloud--6"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
+    <span class="drifting-cloud drifting-cloud--7"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
+    <span class="drifting-cloud drifting-cloud--8"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
+    <span class="drifting-cloud drifting-cloud--9"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
+    <span class="drifting-cloud drifting-cloud--10"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
+    <span class="drifting-cloud drifting-cloud--11"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
+    <span class="drifting-cloud drifting-cloud--12"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
+    <span class="drifting-cloud drifting-cloud--13"><svg viewBox="25 25 430 215"><use href="#red-cloud-shape" /></svg></span>
+  </div>
 
   <header class="site-header" id="top">
     <nav class="header-nav" aria-label="Main">
@@ -56,8 +77,8 @@
       <span class="header-nav-spacer" aria-hidden="true"></span>
     </nav>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
-      <a href="#shows" class="mobile-nav__link">Shows</a>
       <a href="#music" class="mobile-nav__link">Music</a>
+      <a href="#shows" class="mobile-nav__link">Shows</a>
       <a href="#press" class="mobile-nav__link">Press</a>
       <a href="#contact" class="mobile-nav__link">Contact</a>
     </nav>
@@ -73,9 +94,54 @@
         height="557"
       >
     </div>
+    <div class="forecast" role="region" aria-label="New release">
+      <div class="forecast__body">
+        <p class="forecast__kicker">Forecast &middot; <time datetime="2026-12-18">Fri, Dec 18</time></p>
+        <p class="forecast__title">Red Cloud</p>
+        <p class="forecast__chance" id="release-status" data-release="2026-12-18T00:00:00"><strong>100%</strong> chance of new music</p>
+        <!-- TODO: replace href with the real Red Cloud pre-save link -->
+        <a class="forecast__cta" id="release-cta" href="https://open.spotify.com/artist/2RJ5eAv039crYAcxlbVgNH" target="_blank" rel="noopener noreferrer">Pre-save</a>
+      </div>
+    </div>
   </section>
 
   <main>
+    <section class="section section--music" id="music">
+      <h2 class="section-title">Music</h2>
+      <div class="music-platforms">
+        <div class="music-platform">
+          <a class="music-art-link" href="https://open.spotify.com/artist/2RJ5eAv039crYAcxlbVgNH" target="_blank" rel="noopener noreferrer">
+            <img
+              class="music-art"
+              src="images/backaround.avif"
+              alt="Backaround — Late Nite Takeout"
+              width="800"
+              height="800"
+            >
+          </a>
+          <a class="btn btn--platform btn--spotify" href="https://open.spotify.com/artist/2RJ5eAv039crYAcxlbVgNH" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-platform-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+            <span>Listen on Spotify</span>
+          </a>
+        </div>
+        <div class="music-platform">
+          <a class="music-art-link" href="https://latenitetakeout.bandcamp.com/" target="_blank" rel="noopener noreferrer">
+            <img
+              class="music-art"
+              src="images/oceanside.jpg"
+              alt="Oceanside — Late Nite Takeout"
+              width="800"
+              height="800"
+            >
+          </a>
+          <a class="btn btn--platform btn--bandcamp" href="https://latenitetakeout.bandcamp.com/" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-platform-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z"/></svg>
+            <span>Listen on Bandcamp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--shows" id="shows">
       <div class="shows-upcoming-block" id="shows-upcoming-block">
         <header class="section-head">
@@ -159,42 +225,6 @@
       </div>
     </section>
 
-    <section class="section section--music" id="music">
-      <h2 class="section-title">Music</h2>
-      <div class="music-platforms">
-        <div class="music-platform">
-          <a class="music-art-link" href="https://open.spotify.com/artist/2RJ5eAv039crYAcxlbVgNH" target="_blank" rel="noopener noreferrer">
-            <img
-              class="music-art"
-              src="images/backaround.avif"
-              alt="Backaround — Late Nite Takeout"
-              width="800"
-              height="800"
-            >
-          </a>
-          <a class="btn btn--platform btn--spotify" href="https://open.spotify.com/artist/2RJ5eAv039crYAcxlbVgNH" target="_blank" rel="noopener noreferrer">
-            <svg class="btn-platform-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-            <span>Listen on Spotify</span>
-          </a>
-        </div>
-        <div class="music-platform">
-          <a class="music-art-link" href="https://latenitetakeout.bandcamp.com/" target="_blank" rel="noopener noreferrer">
-            <img
-              class="music-art"
-              src="images/oceanside.jpg"
-              alt="Oceanside — Late Nite Takeout"
-              width="800"
-              height="800"
-            >
-          </a>
-          <a class="btn btn--platform btn--bandcamp" href="https://latenitetakeout.bandcamp.com/" target="_blank" rel="noopener noreferrer">
-            <svg class="btn-platform-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z"/></svg>
-            <span>Listen on Bandcamp</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <section class="section section--press" id="press">
       <h2 class="section-title">Press</h2>
       <div class="press-spotlight">
@@ -236,6 +266,6 @@
     <p class="footer-copy">&copy; <span id="year"></span> Late Nite Takeout</p>
   </footer>
 
-  <script src="js/main.js?v=38"></script>
+  <script src="js/main.js?v=42"></script>
 </body>
 </html>

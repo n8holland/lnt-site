@@ -14,6 +14,15 @@ if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
 
+const releaseStatus = document.getElementById('release-status');
+
+// On release day the forecast flips from "chance of new music" to "out now".
+if (releaseStatus && Date.now() >= new Date(releaseStatus.dataset.release).getTime()) {
+  const cta = document.getElementById('release-cta');
+  releaseStatus.innerHTML = '<strong>Out now</strong> on all streaming platforms';
+  if (cta) cta.textContent = 'Listen now';
+}
+
 const upcomingShowsList = document.getElementById('shows-upcoming-list');
 const pastShowsList = document.getElementById('shows-past-list');
 const upcomingShowsBlock = document.getElementById('shows-upcoming-block');
