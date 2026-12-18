@@ -969,6 +969,21 @@ a:hover {
     align-items: flex-start;
     gap: 2rem;
   }
+
+  /* Three cards: let them shrink to fit on smaller laptop screens. */
+  .music-platform {
+    flex: 0 1 20rem;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+/* Narrow desktop/tablet widths: slimmer buttons so they stay inside the shrunken cards. */
+@media (min-width: 769px) and (max-width: 1023px) and (min-height: 521px) {
+  .section--music .btn--platform {
+    padding-inline: 1rem;
+    letter-spacing: 0.14em;
+  }
 }
 
 .section--music .btn {
